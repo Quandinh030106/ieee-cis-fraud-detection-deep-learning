@@ -72,7 +72,9 @@ This project delivers an end-to-end, leakage-free empirical investigation and de
 │       ├── test_vpca.parquet          # 506,691 rows, 139 columns (57.5 MB)
 │       ├── label_encoders.pkl         # 49-feature dictionary encoders
 │       ├── scaler_v15.pkl & scaler_vpca.pkl
-│       └── metadata_v15.json & metadata_vpca.json
+│       ├── metadata_v15.json & metadata_vpca.json
+│       ├── metadata_enriched.json     # 64 Cats + 317 Enriched Numerics schema
+│       └── enriched_artifacts.pkl     # RankGauss QT, post-scaler, OOF TE & clean V-PCA
 ├── eda/
 │   ├── 04_data_mining_contrast.py     # Non-parametric statistical contrast & PCA
 │   ├── inspect_categories.py          # Value auditor for official 49 categoricals
@@ -88,14 +90,20 @@ This project delivers an end-to-end, leakage-free empirical investigation and de
 ├── report/
 │   └── main.tex                       # IEEE Conference LaTeX paper
 ├── src/
-│   ├── config.py                      # Centralized Single Source of Truth
-│   ├── preprocess.py                  # High-speed vectorized Parquet pipeline
-│   ├── dataset.py                     # PyTorch Dataset & DataLoader
-│   ├── losses.py                      # BinaryFocalLoss & WeightedBCELoss
-│   ├── models.py                      # TabularEntityEmbeddingNN & Baselines
-│   ├── train.py                       # Training loop, Early Stopping & Schedulers
-│   ├── evaluate.py                    # ROC-AUC, PR-AUC & optimal threshold tuning
-│   └── run_experiments.py             # Benchmark ablation experiment runner
+│   ├── config.py                       # Centralized Single Source of Truth
+│   ├── feature_engineering.py          # Zero-leakage OOV parsers, causal velocity & OOF TE
+│   ├── preprocess.py                   # Initial vectorized V15/VPCA Parquet pipeline
+│   ├── preprocess_enriched.py          # Enriched RankGauss + post-scaler Parquet pipeline
+│   ├── dataset.py                      # PyTorch Dataset & FastTensorBatchLoader
+│   ├── losses.py                       # BinaryFocalLoss & WeightedBCELoss
+│   ├── models.py                       # TabularEntityEmbeddingNN & RegularizedDCNTabularNN
+│   ├── train.py                        # Training loop, Early Stopping & Schedulers
+│   ├── evaluate.py                     # ROC-AUC, PR-AUC & optimal threshold tuning
+│   ├── run_experiments.py              # Initial V15/VPCA benchmark runner
+│   ├── run_enriched_experiments.py     # Enriched data & DCN-ResNet ablation runner
+│   ├── run_regularized_tuning.py       # Anti-memorization ColDrop + EmbWD tuning
+│   ├── generate_submission.py          # Baseline VPCA Kaggle submission generator
+│   └── generate_enriched_submission.py # Enriched DCN Ensemble Kaggle submission generator
 ├── .gitignore                         # Configured to protect against bulky raw CSVs
 ├── requirements.txt                   # Dependency environment specification
 └── README.md                          # Comprehensive project documentation
@@ -108,8 +116,8 @@ This project delivers an end-to-end, leakage-free empirical investigation and de
 > [!IMPORTANT]
 > **Lưu ý về Dữ liệu (Dataset Notice):**
 > * Repository **ĐÃ BAO GỒM TOÀN BỘ dữ liệu Parquet đã tiền xử lý** trong thư mục `data/processed/` cùng các mô hình scaler, encoders và đồ thị chẩn đoán trong `outputs/`!
-> * Bạn **KHÔNG CẦN tải lại 1.3 GB file CSV thô** nếu chỉ muốn huấn luyện mô hình — có thể chạy ngay: `python src/run_experiments.py`.
-> * Nếu bạn muốn chạy lại từ đầu quy trình EDA (`eda/04_data_mining_contrast.py`) hoặc tiền xử lý (`src/preprocess.py`), hãy tải dữ liệu từ [Kaggle IEEE-CIS Fraud Detection](https://www.kaggle.com/c/ieee-fraud-detection/data) và giải nén 4 file CSV vào thư mục: `data/raw/ieee-fraud-detection/`.
+> * Bạn **KHÔNG CẦN tải lại 1.3 GB file CSV thô** nếu chỉ muốn huấn luyện mô hình baseline `V15/VPCA` (`python src/run_experiments.py`) hoặc xem trước các điểm số / đồ thị / checkpoint đã lưu trong `outputs/` và `saved_models/`.
+> * Riêng 3 file `*_enriched.parquet` (>135MB vượt giới hạn GitHub) được đưa vào `.gitignore` — nếu muốn chạy lại pipeline làm giàu từ đầu hoặc sửa đổi feature, tải Kaggle CSV vào `data/raw/ieee-fraud-detection/` và chạy `python src/preprocess_enriched.py`. File dự đoán Kaggle tốt nhất (`submission_enriched.csv.gz`) đã có sẵn trong `outputs/`.
 
 ### 1. Environment Setup
 ```bash
@@ -133,9 +141,16 @@ python src/preprocess.py
 ```
 *Outputs: `train_v15.parquet`, `val_v15.parquet`, `test_v15.parquet`, `train_vpca.parquet`, `val_vpca.parquet`, `test_vpca.parquet`, scalers, and encoders in `data/processed/`.*
 
-### 4. Run Deep Learning Benchmarks & Ablation Studies
+### 4. Run Deep Learning Benchmarks & Enriched Pipeline
 ```bash
+# Baseline & VPCA Benchmarks
 python src/run_experiments.py
+
+# Enriched Zero-Leakage Feature Engineering + Regularized DCN-ResNet Benchmarks
+python src/preprocess_enriched.py
+python src/run_enriched_experiments.py
+python src/run_regularized_tuning.py
+python src/generate_enriched_submission.py
 ```
 
 ---
@@ -144,17 +159,24 @@ python src/run_experiments.py
 
 Evaluated strictly on the chronological out-of-time validation partition ($N_{\text{val}} = 147,635$, Fraud Prevalence = $3.45\%$), with decision threshold $\tau^*$ calibrated for maximum $F_1$-score:
 
-| Model Architecture | Feature Space | Objective Function | ROC-AUC | PR-AUC | $F_1$-Score | Precision | Recall | True Frauds Caught (TP) | False Alarms (FP) | $\tau^*$ |
+| Model Architecture | Feature Space | Objective Function | ROC-AUC | PR-AUC | $F_1$-Score | Precision | Recall | TP | FP | $\tau^*$ |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Logistic Regression (Baseline)** | Numerical $V_{15}$ Only | Weighted Cross-Entropy | 0.8409 | 0.2075 | 0.3479 | 0.3425 | 0.3535 | 1,803 | 3,462 | 0.8602 |
-| **Tabular Entity-Embedding NN** | 49 Categories + $V_{15}$ | Weighted BCE ($\text{pos\_weight}=10$) | 0.8856 | 0.4760 | 0.4769 | 0.5172 | 0.4424 | 2,256 | 2,106 | 0.9038 |
-| **Tabular Entity-Embedding NN** | 49 Categories + $V_{15}$ | Focal Loss ($\alpha=0.25, \gamma=2.0$) | 0.8832 | 0.4745 | 0.4771 | 0.5103 | 0.4480 | 2,285 | 2,193 | 0.3064 |
-| **Tabular Entity-Embedding NN** | **49 Categories + Orthogonal VPCA** | **Focal Loss ($\alpha=0.25, \gamma=2.0$)** | **0.8875** | **0.4887** | **0.4909** | **0.5175** | **0.4669** | **2,381** | **2,220** | **0.3088** |
+| **Logistic Regression (Baseline)** | Numerical $V_{15}$ Only | Weighted Cross-Entropy | 0.8409 | 0.2075 | 0.3479 | 34.25% | 35.35% | 1,803 | 3,462 | 0.8602 |
+| **Tabular Entity-Embedding NN** | 49 Cats + $V_{15}$ | Weighted BCE | 0.8856 | 0.4760 | 0.4769 | 51.72% | 44.24% | 2,256 | 2,106 | 0.9038 |
+| **Tabular Entity-Embedding NN** | 49 Cats + $V_{15}$ | Focal Loss ($\alpha=0.25, \gamma=2.0$) | 0.8832 | 0.4745 | 0.4771 | 51.03% | 44.80% | 2,285 | 2,193 | 0.3064 |
+| **Tabular Entity-Embedding NN** | 49 Cats + Orthogonal VPCA | Focal Loss ($\alpha=0.25, \gamma=2.0$) *(Kaggle LB: 0.88)* | 0.8875 | 0.4887 | 0.4909 | 51.75% | 46.69% | 2,381 | 2,220 | 0.3088 |
+| **Tabular Entity-Embedding NN** | 64 Cats + Enriched (317 Num) | Focal Loss ($\alpha=0.25, \gamma=2.0$) | 0.8927 | 0.4822 | 0.4893 | 54.67% | 44.27% | 2,258 | 1,872 | 0.3592 |
+| **Regularized DCN-ResNet** | 64 Cats + Enriched (317 Num) | Focal Loss (EmbDrop=0.20) | 0.8927 | 0.5401 | 0.5448 | 61.23% | **49.08%** | **2,503** | 1,585 | 0.3124 |
+| **Regularized DCN-ResNet** | 64 Cats + Enriched (317 Num) | Binary Cross-Entropy | 0.8944 | 0.5147 | 0.5284 | 60.02% | 47.20% | 2,407 | 1,603 | 0.2162 |
+| **Anti-Mem DCN-ResNet** | 62 Cats + Enriched (317 Num) | BCE (ColDrop=0.25, EmbWD=0.02) | **0.9044** | 0.5344 | 0.5333 | 59.99% | 48.00% | 2,448 | 1,633 | 0.2576 |
+| **Anti-Mem DCN-ResNet** | 62 Cats + Enriched (317 Num) | Focal ($\alpha=0.5, \gamma=1.5$, ColDrop) | 0.9033 | 0.5336 | 0.5313 | 60.08% | 47.63% | 2,429 | 1,614 | 0.3858 |
+| **Deep Ensemble (4 DCN-ResNet)** 🏆 | **Enriched Feature Space (317 Num)** | **Multi-Objective Blend (BCE + Focal)** | **0.9062** | **0.5473** | **0.5456** | **64.15%** | 47.47% | 2,421 | **1,353** | 0.3167 |
 
 ### Key Experimental Insights:
-1. **Entity Embeddings (+129.4% PR-AUC)**: Mapping 49 categorical features into dense continuous representations allows the neural network to capture intricate card, device, and email interactions far beyond linear capability.
-2. **Orthogonal Cluster-Wise VPCA (+135.5% PR-AUC)**: Compressing 339 collinear V-features into 15 independent subspace components eliminates redundancy and yields the highest overall benchmark performance (**ROC-AUC: 0.8875, PR-AUC: 0.4887, F1: 0.4909**).
-3. **Loss Function Calibration**: Focal Loss naturally stabilizes decision probabilities ($\tau^* \approx 0.31$) compared to aggressive logit shifting in Weighted BCE ($\tau^* \approx 0.90$), delivering superior fraud capture (+578 frauds detected over baseline, +32.1% fraud recovery) while reducing false positives by 35.9%.
+1. **Eliminating Outlier & OOV Breakdowns**: Replacing un-logged PCA (`max|z| = 1514.4`) with `signed_log1p` PCA + RankGauss (`max|z| = 8.0`), semantic browser/OS/device parsers (`81.8%` Test OOV reduced to `0%`), FX decimals (`>2` decimal places: 11.72% vs 2.54% fraud), C-count ratios (`KS = 0.4274`), causal multi-window entity velocities (`uid`, `card1_addr1`, `card1_Pemail`, `dfp`), and 5-fold TrainSplit OOF Target Encoding lifted validation performance immediately even on identical network weights (`0.8875 -> 0.8927`).
+2. **DCN-v2 Cross Layers (+10.5% Relative PR-AUC)**: Parallel low-rank feature crosses explicitly model multiplicative interactions (e.g., amount anomaly $\times$ device mismatch), surging PR-AUC to **0.5401** and capturing **2,503 frauds** while cutting false alarms to **1,585**.
+3. **Anti-Memorization Entity Regularization (Single Model > 0.904 ROC-AUC)**: Pruning redundant 1.6M-parameter compound ID embeddings (`card1_addr1_cat`, `card1_Pemail_cat`) and applying Entity-Token Column Dropout (`0.25`) + decoupled Embedding Weight Decay (`0.02`) prevented epoch-2 ID overfitting, elevating single-model ROC-AUC to **0.9044** with 60% fewer parameters (4.26 MB).
+4. **Pure Deep Learning Ensemble**: Combining the 4 DCN-ResNet variants attains **0.9062 ROC-AUC**, **0.5473 PR-AUC**, and **64.15% Precision** (**1,353** false alarms vs baseline's **3,462** — a **60.9% reduction** in false alerts!). Ready-to-submit predictions are exported at [`outputs/submission_enriched.csv.gz`](outputs/submission_enriched.csv.gz).
 
 ---
 

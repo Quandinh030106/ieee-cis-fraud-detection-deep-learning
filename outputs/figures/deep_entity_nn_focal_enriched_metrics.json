@@ -1,0 +1,25 @@
+{
+  "model_name": "Deep_Entity_NN_Focal_Enriched",
+  "roc_auc": 0.8927416534088292,
+  "pr_auc": 0.4822004110084546,
+  "default_threshold": 0.5,
+  "default_metrics": {
+    "precision": 0.7374497991967871,
+    "recall": 0.2880392156862745,
+    "f1_score": 0.41426959954878734,
+    "tp": 1469,
+    "fp": 523,
+    "fn": 3631,
+    "tn": 142012
+  },
+  "optimal_threshold": 0.3592400550842285,
+  "optimal_metrics": {
+    "precision": 0.5467312348668281,
+    "recall": 0.4427450980392157,
+    "f1_score": 0.4892741061755146,
+    "tp": 2258,
+    "fp": 1872,
+    "fn": 2842,
+    "tn": 140663
+  }
+}

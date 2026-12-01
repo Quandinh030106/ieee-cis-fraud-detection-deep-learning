@@ -1,0 +1,25 @@
+{
+  "model_name": "Reg_DCN_BCE_Enriched",
+  "roc_auc": 0.9044472902080466,
+  "pr_auc": 0.534417565424455,
+  "default_threshold": 0.5,
+  "default_metrics": {
+    "precision": 0.7198016294721927,
+    "recall": 0.3984313725490196,
+    "f1_score": 0.5129370188060078,
+    "tp": 2032,
+    "fp": 791,
+    "fn": 3068,
+    "tn": 141744
+  },
+  "optimal_threshold": 0.25757336616516113,
+  "optimal_metrics": {
+    "precision": 0.5998529772114678,
+    "recall": 0.48,
+    "f1_score": 0.5332752423483281,
+    "tp": 2448,
+    "fp": 1633,
+    "fn": 2652,
+    "tn": 140902
+  }
+}

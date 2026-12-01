@@ -13,6 +13,8 @@ venv/
 
 # Raw Kaggle large datasets (>100MB GitHub limit)
 data/raw/ieee-fraud-detection/*.csv
+# Large enriched Parquet files (>100MB GitHub limit - regenerate via src/preprocess_enriched.py)
+data/processed/*_enriched.parquet
 
 # Temporary font & cache directories
 outputs/.matplotlib/

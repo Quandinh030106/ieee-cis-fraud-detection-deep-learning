@@ -268,16 +268,51 @@ Table~\ref{tab:benchmark_results} reveals distinct behavioral regimes across the
 \begin{enumerate}
     \item \textbf{Entity Embedding vs. Linear Baseline}: Introducing dense embeddings for 49 high-cardinality identity and card attributes yields an extraordinary jump in PR-AUC from 0.2075 to 0.4760 (+129.4\%) and $F_1$-score from 0.3479 to 0.4769 (+37.1\%). The neural network successfully resolves complex cross-entity relationships (e.g., card-OS pairings and email-domain risks) that linear decision surfaces fail to separate.
     \item \textbf{Loss Calibration (Weighted BCE vs. Focal Loss)}: While Weighted BCE forces an uncalibrated logit shift requiring an extreme operating threshold ($\tau^* = 0.9038$), Focal Loss with modulating exponent $\gamma=2.0$ stabilizes output probabilities around a natural operating threshold ($\tau^* \approx 0.3088$) while retaining strong precision (51.75\%).
-    \item \textbf{Orthogonal Cluster-Wise VPCA Superiority}: Replacing raw collinear $V$-features with 15 cluster-wise principal components achieves the highest overall performance: ROC-AUC of \textbf{0.8875}, PR-AUC of \textbf{0.4887}, and $F_1$-score of \textbf{0.4909}. Most crucially for financial risk management, this configuration captures \textbf{2,381 true frauds} (a 32.1\% increase over the 1,803 frauds detected by the baseline) while cutting false alarms by 35.9\% (from 3,462 down to 2,220).
+\item \textbf{Orthogonal Cluster-Wise VPCA Superiority}: Replacing raw collinear $V$-features with 15 cluster-wise principal components achieves the highest overall baseline performance: ROC-AUC of \textbf{0.8875}, PR-AUC of \textbf{0.4887}, and $F_1$-score of \textbf{0.4909} (and achieved \textbf{0.88} on the independent Kaggle Public Test Leaderboard across 506,691 transactions, confirming near-zero temporal overfitting).
 \end{enumerate}
 
 % =============================================================================
-% 7. CONCLUSION & REPRODUCIBILITY
+% 7. ENRICHED ZERO-LEAKAGE FEATURE ENGINEERING & ANTI-MEMORIZATION DCN-RESNET
+% =============================================================================
+\section{Enriched Feature Engineering \& Anti-Memorization DCN}
+Deep empirical auditing of the initial pipeline exposed four latent failure modes: (1) explosive extreme $z$-scores (up to $|z| = 1,514.4$) in un-logged $V$-cluster PCA projections; (2) severe temporal OOV collapse in versioned attributes (81.8\% of non-null test $id\_31$ browser records hitting untrained \texttt{\_\_UNSEEN\_\_} embeddings); (3) omitted non-linear behavioral velocity and decimal FX cues; and (4) rare-ID memorization caused by unregularized embedding skip pathways.
+
+To resolve these systematically without introducing look-ahead leakage, we constructed a unified enrichment pipeline (`src/feature\_engineering.py`, `src/preprocess\_enriched.py`):
+\begin{itemize}
+    \item \textbf{RankGauss + Signed-Log1p V-PCA}: Replaced raw linear PCA with TrainSplit-only $\text{sign}(x)\log(1+|x|)$ cluster PCA (90\% variance, 75 components), retained the Top-20 Train-KS raw $V$-features, added non-redundant V-block missingness flags, and applied non-NaN RankGauss (\texttt{QuantileTransformer}) followed by post-\texttt{StandardScaler} clipping ($|z| \le 8.0$).
+    \item \textbf{OOV-Resistant Hardware \& Domain Parsers}: Decomposed $id\_31$, $id\_30$, $DeviceInfo$, $id\_33$, and email domains into zero-OOV family/brand categories, continuous version numbers, screen pixel geometry, FX decimal indicators ($>2$ decimal places: 11.72\% fraud vs.\ 2.54\%), cyclical/local hours, and $C$-count ratios ($C2\_logdiff\_C14$ reaching $D_{\text{KS}} = 0.4274$).
+    \item \textbf{Causal Streaming Velocity \& 5-Fold OOF Target Encoding}: Computed 50 strictly causal trailing window features ($[t-W, t)$ over 1h, 24h, 7d) across `uid` ($card1+addr1+D1n$), `card1\_addr1`, `card1`, `card1\_Pemail`, and specific device fingerprints (`dfp`), alongside device-switch alerts (9.33\% vs.\ 3.05\% fraud) and strictly TrainSplit 5-fold stratified OOF Bayesian Target Encoding ($m=25.0$; `oof\_te\_card1\_addr1` achieving $D_{\text{KS}} = 0.4235$).
+    \item \textbf{Anti-Memorization DCN-ResNet (\texttt{RegularizedDCNTabularNN})}: Combined parallel Low-Rank DCN-v2 cross layers with Pre-Norm SiLU residual blocks, entity-token column dropout ($p=0.25$), and decoupled embedding weight decay ($2\times 10^{-2}$).
+\end{itemize}
+
+\begin{table*}[t]
+\caption{Enriched Feature Engineering \& Anti-Memorization Regularization Ablation on Validation ($N=147,635$)}
+\label{tab:enriched_results}
+\centering
+\small
+\begin{tabular}{lllrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Feature Space} & \textbf{Objective / Regularizer} & \textbf{ROC-AUC} & \textbf{PR-AUC} & $\mathbf{F_1}$ & \textbf{Prec.} & \textbf{Recall} & \textbf{TP} & \textbf{FP} \\
+\midrule
+Tabular Entity NN (Prev Best) & 49 Cats + VPCA & Focal ($\alpha=0.25, \gamma=2.0$) & 0.8875 & 0.4887 & 0.4909 & 0.5175 & 0.4669 & 2,381 & 2,220 \\
+Tabular Entity NN (Data Only) & 64 Cats + Enriched (317 Num) & Focal ($\alpha=0.25, \gamma=2.0$) & 0.8927 & 0.4822 & 0.4893 & 0.5467 & 0.4427 & 2,258 & 1,872 \\
+Regularized DCN-ResNet & 64 Cats + Enriched (317 Num) & Focal (EmbDrop=0.20) & 0.8927 & 0.5401 & 0.5448 & 0.6123 & \textbf{0.4908} & \textbf{2,503} & 1,585 \\
+Anti-Mem DCN-ResNet & 62 Cats + Enriched (317 Num) & BCE (ColDrop=0.25, EmbWD=0.02) & 0.9044 & 0.5344 & 0.5333 & 0.5999 & 0.4800 & 2,448 & 1,633 \\
+Anti-Mem DCN-ResNet & 62 Cats + Enriched (317 Num) & Focal ($\alpha=0.5, \gamma=1.5$, ColDrop) & 0.9033 & 0.5336 & 0.5313 & 0.6008 & 0.4763 & 2,429 & 1,614 \\
+\textbf{Deep Ensemble (4 DCNs)} & \textbf{Enriched Space (317 Num)} & \textbf{Multi-Objective Blend} & \textbf{0.9062} & \textbf{0.5473} & \textbf{0.5456} & \textbf{0.6415} & 0.4747 & 2,421 & \textbf{1,353} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:enriched_results} confirms substantial cumulative improvements: enriching features and applying RankGauss alone raises single-epoch generalization to 0.8927; DCN-v2 cross layers lift PR-AUC to 0.5401 and $F_1$ to 0.5448; pruning redundant 1.6M compound embedding parameters alongside column token dropout breaks through memorization to push single-model ROC-AUC to \textbf{0.9044}; and blending the 4 DCN-ResNet variants attains \textbf{0.9062 ROC-AUC}, \textbf{0.5473 PR-AUC}, and \textbf{64.15\% Precision} (cutting false positives by 39.1\% compared to our previous best model).
+
+% =============================================================================
+% 8. CONCLUSION & REPRODUCIBILITY
 % =============================================================================
 \section{Conclusion \& Repository Artifacts}
-This work delivers a rigorous, leakage-free empirical foundation for fraud detection on high-dimensional financial data. By resolving 49 entity attributes, reverse-engineering hardware signals, clustering 339 $V$-features into 15 orthogonal representations, and establishing a strict chronological partition, the pipeline eliminates critical points of failure.
+This work delivers a rigorous, leakage-free empirical foundation for fraud detection on high-dimensional financial data. By resolving 49 entity attributes, reverse-engineering hardware signals, clustering 339 $V$-features into orthogonal representations, engineering 317 leakage-free continuous signals, and suppressing rare-ID memorization in DCN-ResNet architectures, our pipeline achieves \textbf{0.9062 ROC-AUC} on strict chronological validation.
 
-All code modules (`src/config.py`, `src/preprocess.py`, `src/dataset.py`, `src/losses.py`, `src/models.py`, `src/train.py`, `src/evaluate.py`, `src/run_experiments.py`), preprocessed Parquet datasets, and statistical diagnostic evidence (`outputs/`) are structured for reproducibility and git repository deployment.
+All code modules (`src/config.py`, `src/feature\_engineering.py`, `src/preprocess.py`, `src/preprocess\_enriched.py`, `src/dataset.py`, `src/losses.py`, `src/models.py`, `src/train.py`, `src/evaluate.py`, `src/run\_experiments.py`, `src/run\_enriched\_experiments.py`, `src/run\_regularized\_tuning.py`, `src/generate\_submission.py`, `src/generate\_enriched\_submission.py`), diagnostic artifacts (`outputs/`), and trained checkpoints (`saved\_models/`) are published for reproducibility.
 
 % =============================================================================
 % REFERENCES
