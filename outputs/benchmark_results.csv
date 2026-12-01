@@ -1,5 +1,5 @@
 Model,Feature_Space,Loss_Function,ROC_AUC,PR_AUC,F1_Score,Precision,Recall,TP,FP,FN,TN,Optimal_Threshold
 Logistic Regression (Baseline),V15 Numerical Only,Weighted Cross-Entropy,0.8409,0.2075,0.3479,0.3425,0.3535,1803,3462,3297,139073,0.8602
 Tabular Entity-Embedding NN,49 Cats + V15,Weighted BCE,0.8857,0.4464,0.451,0.5167,0.4002,2041,1909,3059,140626,0.9321
-Tabular Entity-Embedding NN,49 Cats + V15,"Focal Loss (a=0.25, g=2.0)",0.8846,0.4666,0.4672,0.5428,0.41,2091,1761,3009,140774,0.3184
-Tabular Entity-Embedding NN,49 Cats + Orthogonal VPCA,"Focal Loss (a=0.25, g=2.0)",0.8897,0.4834,0.4854,0.5408,0.4402,2245,1906,2855,140629,0.3305
+Tabular Entity-Embedding NN,49 Cats + V15,"Focal Loss (a=0.75, g=2.0)",0.8865,0.4716,0.4754,0.5829,0.4014,2047,1465,3053,141070,0.5148
+Tabular Entity-Embedding NN,49 Cats + Orthogonal VPCA,"Focal Loss (a=0.75, g=2.0)",0.8854,0.4708,0.4776,0.5536,0.42,2142,1727,2958,140808,0.4954

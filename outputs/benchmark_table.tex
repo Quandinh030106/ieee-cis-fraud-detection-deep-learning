@@ -4,7 +4,7 @@ Model & Feature_Space & Loss_Function & ROC_AUC & PR_AUC & F1_Score & Precision 
 \midrule
 Logistic Regression (Baseline) & V15 Numerical Only & Weighted Cross-Entropy & 0.840900 & 0.207500 & 0.347900 & 0.342500 & 0.353500 & 1803 & 3462 & 3297 & 139073 & 0.860200 \\
 Tabular Entity-Embedding NN & 49 Cats + V15 & Weighted BCE & 0.885700 & 0.446400 & 0.451000 & 0.516700 & 0.400200 & 2041 & 1909 & 3059 & 140626 & 0.932100 \\
-Tabular Entity-Embedding NN & 49 Cats + V15 & Focal Loss (a=0.25, g=2.0) & 0.884600 & 0.466600 & 0.467200 & 0.542800 & 0.410000 & 2091 & 1761 & 3009 & 140774 & 0.318400 \\
-Tabular Entity-Embedding NN & 49 Cats + Orthogonal VPCA & Focal Loss (a=0.25, g=2.0) & 0.889700 & 0.483400 & 0.485400 & 0.540800 & 0.440200 & 2245 & 1906 & 2855 & 140629 & 0.330500 \\
+Tabular Entity-Embedding NN & 49 Cats + V15 & Focal Loss (a=0.75, g=2.0) & 0.886500 & 0.471600 & 0.475400 & 0.582900 & 0.401400 & 2047 & 1465 & 3053 & 141070 & 0.514800 \\
+Tabular Entity-Embedding NN & 49 Cats + Orthogonal VPCA & Focal Loss (a=0.75, g=2.0) & 0.885400 & 0.470800 & 0.477600 & 0.553600 & 0.420000 & 2142 & 1727 & 2958 & 140808 & 0.495400 \\
 \bottomrule
 \end{tabular}

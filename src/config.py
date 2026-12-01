@@ -68,7 +68,7 @@ def calc_embedding_dim(cardinality: int) -> int:
 
 # Training Hyperparameters
 RANDOM_SEED = 42
-FOCAL_ALPHA = 0.25
+FOCAL_ALPHA = 0.75
 FOCAL_GAMMA = 2.0
 BATCH_SIZE = 1024
 LEARNING_RATE = 1e-3
