@@ -81,12 +81,20 @@ This project delivers an end-to-end, leakage-free empirical investigation and de
 │   └── scan_anomalies.py              # Sentinel, clock-drift & null auditor
 ├── outputs/
 │   ├── figures/                       # Publication-grade PNG charts
+│   ├── presentation_assets/           # 10 slide-ready 300 DPI PNG visuals for Canva/PPTX
 │   ├── ks_test_results.csv            # 382 numerical features ranked by KS stat
 │   ├── iv_results.csv                 # 49 categorical features ranked by IV
 │   ├── v_clusters_summary.csv         # 15 V-clusters summary table
 │   ├── v_cluster_config.json          # V-cluster feature map
 │   ├── v_pca_dimensions.json          # Components per cluster
-│   └── v_pca_transformers.pkl         # Cluster-wise PCA transformers
+│   ├── v_pca_transformers.pkl         # Cluster-wise PCA transformers
+│   ├── xai_pillar_importance.csv      # 9-pillar full-Val permutation sensitivity
+│   ├── xai_integrated_gradients.csv   # 379-feature Embedding-space IG attribution
+│   ├── xai_shap_summary.csv           # Antithetic Monte-Carlo SHAP feature ranking
+│   ├── xai_shap_beeswarm_data.csv     # Per-sample SHAP values & normalized intensities
+│   ├── xai_case_studies.json          # Local SHAP waterfall decompositions (3 cases)
+│   ├── DS201_Fraud_Detection_Slides.pptx # Complete 13-slide 16:9 PowerPoint presentation
+│   └── CANVA_SLIDE_GUIDE.md           # Canva assembly blueprint & Q&A defense sheet
 ├── report/
 │   └── main.tex                       # IEEE Conference LaTeX paper
 ├── src/
@@ -103,7 +111,10 @@ This project delivers an end-to-end, leakage-free empirical investigation and de
 │   ├── run_enriched_experiments.py     # Enriched data & DCN-ResNet ablation runner
 │   ├── run_regularized_tuning.py       # Anti-memorization ColDrop + EmbWD tuning
 │   ├── generate_submission.py          # Baseline VPCA Kaggle submission generator
-│   └── generate_enriched_submission.py # Enriched DCN Ensemble Kaggle submission generator
+│   ├── generate_enriched_submission.py # Enriched DCN Ensemble Kaggle submission generator
+│   ├── explainability_shap.py          # Pillar Permutation, IG & Monte-Carlo SHAP XAI suite
+│   ├── build_presentation_assets.py    # 300 DPI presentation visual generator (10 PNGs)
+│   └── build_pptx_deck.py              # Automated 13-slide 16:9 PowerPoint deck builder
 ├── .gitignore                         # Configured to protect against bulky raw CSVs
 ├── requirements.txt                   # Dependency environment specification
 └── README.md                          # Comprehensive project documentation
@@ -151,7 +162,24 @@ python src/preprocess_enriched.py
 python src/run_enriched_experiments.py
 python src/run_regularized_tuning.py
 python src/generate_enriched_submission.py
+
+# Explainable AI (XAI) & Presentation Suite (SHAP, 300 DPI Canva PNGs, 13-Slide PPTX)
+python src/explainability_shap.py
+python src/build_presentation_assets.py
+python src/build_pptx_deck.py
 ```
+
+---
+
+## 🔍 Explainable AI (XAI) & Presentation Suite
+
+1. **Global & Local SHAP Explainability (`src/explainability_shap.py`)**:
+   - **Full-Validation Pillar Permutation ($N=147,635$):** Quantifies domain signal importance directly on the 4-DCN ensemble (`OOF Risk & Entity Profiles`: `-0.2071 PR-AUC` / `35.18%`; `C-Count Ratios & Velocity`: `-0.2002 PR-AUC` / `34.01%`; `Clean V-PCA & Top-V`: `-0.0916 PR-AUC` / `15.56%`).
+   - **Embedding-Space Integrated Gradients ($N=2,048$) & Antithetic Monte-Carlo SHAP ($N=240$):** Confirms top individual risk drivers (`oof_te_card1_addr1`, `oof_te_card1_Pemail`, `C1_logdiff_C13`, `C2_logdiff_C14`, `C11`) align monotonically with domain intuition.
+   - **Local Transaction Waterfalls (`outputs/xai_case_studies.json`):** Decomposes exact fraud detections (`TransactionID 3522630` at `97.8%`, `3431896` at `78.5%`) and safe clearance (`3429912` at `1.3%`) from baseline $\phi_0 = 4.60\%$.
+2. **Presentation Deck & Canva Visual Assets**:
+   - Ready-to-present 13-slide 16:9 PowerPoint deck at [`outputs/DS201_Fraud_Detection_Slides.pptx`](outputs/DS201_Fraud_Detection_Slides.pptx).
+   - 10 clean 300 DPI slide-ready visuals in `outputs/presentation_assets/` paired with [`outputs/CANVA_SLIDE_GUIDE.md`](outputs/CANVA_SLIDE_GUIDE.md).
 
 ---
 
@@ -164,13 +192,17 @@ Evaluated strictly on the chronological out-of-time validation partition ($N_{\t
 | **Logistic Regression (Baseline)** | Numerical $V_{15}$ Only | Weighted Cross-Entropy | 0.8409 | 0.2075 | 0.3479 | 34.25% | 35.35% | 1,803 | 3,462 | 0.8602 |
 | **Tabular Entity-Embedding NN** | 49 Cats + $V_{15}$ | Weighted BCE | 0.8856 | 0.4760 | 0.4769 | 51.72% | 44.24% | 2,256 | 2,106 | 0.9038 |
 | **Tabular Entity-Embedding NN** | 49 Cats + $V_{15}$ | Focal Loss ($\alpha=0.25, \gamma=2.0$) | 0.8832 | 0.4745 | 0.4771 | 51.03% | 44.80% | 2,285 | 2,193 | 0.3064 |
-| **Tabular Entity-Embedding NN** | 49 Cats + Orthogonal VPCA | Focal Loss ($\alpha=0.25, \gamma=2.0$) *(Kaggle LB: 0.88)* | 0.8875 | 0.4887 | 0.4909 | 51.75% | 46.69% | 2,381 | 2,220 | 0.3088 |
+| **Tabular Entity-Embedding NN** | 49 Cats + Orthogonal VPCA | Focal Loss ($\alpha=0.25, \gamma=2.0$) *(Kaggle Public: 0.8817 / Private: 0.8608)* | 0.8875 | 0.4887 | 0.4909 | 51.75% | 46.69% | 2,381 | 2,220 | 0.3088 |
 | **Tabular Entity-Embedding NN** | 64 Cats + Enriched (317 Num) | Focal Loss ($\alpha=0.25, \gamma=2.0$) | 0.8927 | 0.4822 | 0.4893 | 54.67% | 44.27% | 2,258 | 1,872 | 0.3592 |
 | **Regularized DCN-ResNet** | 64 Cats + Enriched (317 Num) | Focal Loss (EmbDrop=0.20) | 0.8927 | 0.5401 | 0.5448 | 61.23% | **49.08%** | **2,503** | 1,585 | 0.3124 |
 | **Regularized DCN-ResNet** | 64 Cats + Enriched (317 Num) | Binary Cross-Entropy | 0.8944 | 0.5147 | 0.5284 | 60.02% | 47.20% | 2,407 | 1,603 | 0.2162 |
 | **Anti-Mem DCN-ResNet** | 62 Cats + Enriched (317 Num) | BCE (ColDrop=0.25, EmbWD=0.02) | **0.9044** | 0.5344 | 0.5333 | 59.99% | 48.00% | 2,448 | 1,633 | 0.2576 |
 | **Anti-Mem DCN-ResNet** | 62 Cats + Enriched (317 Num) | Focal ($\alpha=0.5, \gamma=1.5$, ColDrop) | 0.9033 | 0.5336 | 0.5313 | 60.08% | 47.63% | 2,429 | 1,614 | 0.3858 |
 | **Deep Ensemble (4 DCN-ResNet)** 🏆 | **Enriched Feature Space (317 Num)** | **Multi-Objective Blend (BCE + Focal)** | **0.9062** | **0.5473** | **0.5456** | **64.15%** | 47.47% | 2,421 | **1,353** | 0.3167 |
+
+### Kaggle Official Test Leaderboard Verification (506,691 Transactions):
+* **Baseline VPCA (`submission.csv`)**: Public ROC-AUC = `0.881700` | Private ROC-AUC = `0.860766`
+* **Enriched DCN Ensemble (`submission_enriched.csv.gz`)**: Public ROC-AUC = **`0.901005`** (**+0.0193**) | Private ROC-AUC = **`0.874829`** (**+0.0141**)
 
 ### Key Experimental Insights:
 1. **Eliminating Outlier & OOV Breakdowns**: Replacing un-logged PCA (`max|z| = 1514.4`) with `signed_log1p` PCA + RankGauss (`max|z| = 8.0`), semantic browser/OS/device parsers (`81.8%` Test OOV reduced to `0%`), FX decimals (`>2` decimal places: 11.72% vs 2.54% fraud), C-count ratios (`KS = 0.4274`), causal multi-window entity velocities (`uid`, `card1_addr1`, `card1_Pemail`, `dfp`), and 5-fold TrainSplit OOF Target Encoding lifted validation performance immediately even on identical network weights (`0.8875 -> 0.8927`).

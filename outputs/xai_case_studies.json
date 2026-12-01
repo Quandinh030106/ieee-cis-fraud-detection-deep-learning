@@ -1,0 +1,275 @@
+[
+  {
+    "title": "Case 1: Caught Fraud (Device-Switch / Velocity Burst)",
+    "val_row_index": 92725,
+    "true_label": 1,
+    "predicted_prob": 0.9781625866889954,
+    "base_value": 0.04598475992679596,
+    "shap_sum_check": 0.9840036459907423,
+    "raw_metadata": {
+      "TransactionID": 3522630,
+      "ProductCD": "C",
+      "TransactionAmt": 66.398,
+      "card4": "visa",
+      "card6": "credit",
+      "P_emaildomain": "gmail.com",
+      "R_emaildomain": "gmail.com",
+      "DeviceInfo": "nan",
+      "id_31": "chrome 66.0"
+    },
+    "attributions": [
+      {
+        "feature": "[Group] Clean V-PCA & Top-V",
+        "shap_value": 0.2916823247214779,
+        "pillar": "[Group] Clean V-PCA & Top-V"
+      },
+      {
+        "feature": "[Group] Other C & D Time-Deltas",
+        "shap_value": 0.14118512253044174,
+        "pillar": "[Group] Other C & D Time-Deltas"
+      },
+      {
+        "feature": "[Group] Identity, Hardware & Missing",
+        "shap_value": 0.10295546343695605,
+        "pillar": "[Group] Identity, Hardware & Missing"
+      },
+      {
+        "feature": "oof_te_card1_addr1",
+        "shap_value": 0.06740953417029232,
+        "pillar": "OOF Risk & Entity Profiles"
+      },
+      {
+        "feature": "C1_logdiff_C13",
+        "shap_value": 0.06338809520675567,
+        "pillar": "C-Count Ratios & Velocity"
+      },
+      {
+        "feature": "oof_te_card1_Pemail",
+        "shap_value": 0.06018314612301765,
+        "pillar": "OOF Risk & Entity Profiles"
+      },
+      {
+        "feature": "C11",
+        "shap_value": 0.05388595871918369,
+        "pillar": "C-Count Ratios & Velocity"
+      },
+      {
+        "feature": "C2_logdiff_C14",
+        "shap_value": 0.047631248482503,
+        "pillar": "C-Count Ratios & Velocity"
+      },
+      {
+        "feature": "[Group] Other OOF & Entity Stats",
+        "shap_value": 0.033289452870667445,
+        "pillar": "[Group] Other OOF & Entity Stats"
+      },
+      {
+        "feature": "browser_ver_num",
+        "shap_value": 0.02772691799909808,
+        "pillar": "Hardware & OOV Parsers"
+      },
+      {
+        "feature": "[Group] Card, Email, FX & Clock",
+        "shap_value": 0.025773347674112303,
+        "pillar": "[Group] Card, Email, FX & Clock"
+      },
+      {
+        "feature": "[Group] Causal Streaming Velocity",
+        "shap_value": 0.024542536669468974,
+        "pillar": "[Group] Causal Streaming Velocity"
+      },
+      {
+        "feature": "amt_is_fx_decimal",
+        "shap_value": -0.0049752911247196606,
+        "pillar": "Amt FX, Clock & M-Flags"
+      },
+      {
+        "feature": "uid_device_changed",
+        "shap_value": 0.00334102858469123,
+        "pillar": "Causal Streaming Velocity"
+      }
+    ]
+  },
+  {
+    "title": "Case 2: Caught Fraud (Foreign Exchange FX Anomaly)",
+    "val_row_index": 1991,
+    "true_label": 1,
+    "predicted_prob": 0.7851400971412659,
+    "base_value": 0.04598475992679596,
+    "shap_sum_check": 0.7802611243765568,
+    "raw_metadata": {
+      "TransactionID": 3431896,
+      "ProductCD": "C",
+      "TransactionAmt": 24.469,
+      "card4": "mastercard",
+      "card6": "credit",
+      "P_emaildomain": "gmail.com",
+      "R_emaildomain": "gmail.com",
+      "DeviceInfo": "nan",
+      "id_31": "mobile safari generic"
+    },
+    "attributions": [
+      {
+        "feature": "[Group] Other C & D Time-Deltas",
+        "shap_value": 0.19692521846154704,
+        "pillar": "[Group] Other C & D Time-Deltas"
+      },
+      {
+        "feature": "oof_te_card1_addr1",
+        "shap_value": 0.15146500971750357,
+        "pillar": "OOF Risk & Entity Profiles"
+      },
+      {
+        "feature": "oof_te_card1_Pemail",
+        "shap_value": 0.14142942624748683,
+        "pillar": "OOF Risk & Entity Profiles"
+      },
+      {
+        "feature": "[Group] Causal Streaming Velocity",
+        "shap_value": 0.06904669214127353,
+        "pillar": "[Group] Causal Streaming Velocity"
+      },
+      {
+        "feature": "C1_logdiff_C13",
+        "shap_value": 0.06219227885012515,
+        "pillar": "C-Count Ratios & Velocity"
+      },
+      {
+        "feature": "[Group] Identity, Hardware & Missing",
+        "shap_value": 0.04811075236357283,
+        "pillar": "[Group] Identity, Hardware & Missing"
+      },
+      {
+        "feature": "C2_logdiff_C14",
+        "shap_value": 0.033611900251707995,
+        "pillar": "C-Count Ratios & Velocity"
+      },
+      {
+        "feature": "[Group] Card, Email, FX & Clock",
+        "shap_value": 0.031013315860764123,
+        "pillar": "[Group] Card, Email, FX & Clock"
+      },
+      {
+        "feature": "C11",
+        "shap_value": 0.025388079992262648,
+        "pillar": "C-Count Ratios & Velocity"
+      },
+      {
+        "feature": "amt_is_fx_decimal",
+        "shap_value": -0.010352424798475113,
+        "pillar": "Amt FX, Clock & M-Flags"
+      },
+      {
+        "feature": "[Group] Other OOF & Entity Stats",
+        "shap_value": -0.008043701862334274,
+        "pillar": "[Group] Other OOF & Entity Stats"
+      },
+      {
+        "feature": "[Group] Clean V-PCA & Top-V",
+        "shap_value": -0.006410795284318737,
+        "pillar": "[Group] Clean V-PCA & Top-V"
+      },
+      {
+        "feature": "browser_ver_num",
+        "shap_value": -0.000357852887827903,
+        "pillar": "Hardware & OOV Parsers"
+      },
+      {
+        "feature": "uid_device_changed",
+        "shap_value": 0.00025846539647318424,
+        "pillar": "Causal Streaming Velocity"
+      }
+    ]
+  },
+  {
+    "title": "Case 3: Safe Legitimate Transaction (.95/.99 Retail)",
+    "val_row_index": 7,
+    "true_label": 0,
+    "predicted_prob": 0.012816403992474079,
+    "base_value": 0.04598475992679596,
+    "shap_sum_check": 0.01513907628323068,
+    "raw_metadata": {
+      "TransactionID": 3429912,
+      "ProductCD": "W",
+      "TransactionAmt": 57.95,
+      "card4": "visa",
+      "card6": "debit",
+      "P_emaildomain": "nan",
+      "R_emaildomain": "nan",
+      "DeviceInfo": "nan",
+      "id_31": "nan"
+    },
+    "attributions": [
+      {
+        "feature": "[Group] Other C & D Time-Deltas",
+        "shap_value": -0.017490808277216274,
+        "pillar": "[Group] Other C & D Time-Deltas"
+      },
+      {
+        "feature": "oof_te_card1_addr1",
+        "shap_value": -0.013060385856806533,
+        "pillar": "OOF Risk & Entity Profiles"
+      },
+      {
+        "feature": "oof_te_card1_Pemail",
+        "shap_value": -0.0073742519642109984,
+        "pillar": "OOF Risk & Entity Profiles"
+      },
+      {
+        "feature": "[Group] Identity, Hardware & Missing",
+        "shap_value": 0.004291335238667671,
+        "pillar": "[Group] Identity, Hardware & Missing"
+      },
+      {
+        "feature": "C11",
+        "shap_value": 0.002557074651122093,
+        "pillar": "C-Count Ratios & Velocity"
+      },
+      {
+        "feature": "C1_logdiff_C13",
+        "shap_value": -0.002386256706085987,
+        "pillar": "C-Count Ratios & Velocity"
+      },
+      {
+        "feature": "[Group] Other OOF & Entity Stats",
+        "shap_value": 0.0017971846245927736,
+        "pillar": "[Group] Other OOF & Entity Stats"
+      },
+      {
+        "feature": "[Group] Causal Streaming Velocity",
+        "shap_value": 0.0008434266754193231,
+        "pillar": "[Group] Causal Streaming Velocity"
+      },
+      {
+        "feature": "browser_ver_num",
+        "shap_value": -0.0003366536257090047,
+        "pillar": "Hardware & OOV Parsers"
+      },
+      {
+        "feature": "[Group] Clean V-PCA & Top-V",
+        "shap_value": 0.00027246347744949164,
+        "pillar": "[Group] Clean V-PCA & Top-V"
+      },
+      {
+        "feature": "[Group] Card, Email, FX & Clock",
+        "shap_value": -0.00022791172086726873,
+        "pillar": "[Group] Card, Email, FX & Clock"
+      },
+      {
+        "feature": "uid_device_changed",
+        "shap_value": 0.0001785369182471186,
+        "pillar": "Causal Streaming Velocity"
+      },
+      {
+        "feature": "amt_is_fx_decimal",
+        "shap_value": 0.0001234948169440031,
+        "pillar": "Amt FX, Clock & M-Flags"
+      },
+      {
+        "feature": "C2_logdiff_C14",
+        "shap_value": -3.293189511168748e-05,
+        "pillar": "C-Count Ratios & Velocity"
+      }
+    ]
+  }
+]
