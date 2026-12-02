@@ -37,12 +37,14 @@ PURPLE = "#7C3AED"
 BG_LIGHT = "#F8FAFC"
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans",
+    "font.family": "Segoe UI",
     "axes.edgecolor": "#CBD5E1",
-    "axes.linewidth": 0.9,
-    "axes.titlesize": 14,
+    "axes.linewidth": 1.0,
+    "axes.titlesize": 14.5,
     "axes.titleweight": "bold",
-    "axes.labelsize": 11,
+    "axes.labelsize": 12,
+    "xtick.labelsize": 10.5,
+    "ytick.labelsize": 10.5,
     "xtick.color": SLATE,
     "ytick.color": SLATE,
     "text.color": NAVY,
@@ -97,15 +99,15 @@ def fig_01_problem_challenge_drift():
     ax1.axvspan(0, split_w, color="#EFF6FF", alpha=0.35, zorder=0)
     ax1.axvspan(split_w, w["Week"].max() + 0.6, color="#FFF7ED", alpha=0.55, zorder=0)
 
-    ax1.text(split_w * 0.48, 42000,
-             "CHRONOLOGICAL TRAIN SPLIT\n(Days 1-130 | N=442,905)", ha="center", fontsize=9.5, fontweight="bold", color=BLUE,
+    ax1.text(split_w * 0.48, 42500,
+             "CHRONOLOGICAL TRAIN SPLIT\n(Days 1-130 | N=442,905)", ha="center", fontsize=9.8, fontweight="bold", color=BLUE,
              bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#93C5FD"))
-    ax1.text((split_w + w["Week"].max()) / 2, 42000,
-             "OUT-OF-TIME VAL\n(Days 130-183 | N=147,635)", ha="center", fontsize=9.5, fontweight="bold", color=AMBER,
+    ax1.text((split_w + w["Week"].max()) / 2, 42500,
+             "OUT-OF-TIME VAL\n(Days 130-183 | N=147,635)", ha="center", fontsize=9.8, fontweight="bold", color=AMBER,
              bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#FCD34D"))
 
-    ax1.set_ylim(0, 48000)
-    ax2.set_ylim(0, 7.2)
+    ax1.set_ylim(0, 54000)
+    ax2.set_ylim(0, 8.0)
     ax1.set_xlabel("Chronological Timeline (Weeks | Test Span Continues at Days 213-396)", fontweight="bold")
     ax1.set_ylabel("Transaction Volume", color=BLUE, fontweight="bold")
     ax2.set_ylabel("Fraud Rate (%)", color=CORAL, fontweight="bold")
@@ -115,10 +117,10 @@ def fig_01_problem_challenge_drift():
 
     l1, lb1 = ax1.get_legend_handles_labels()
     l2, lb2 = ax2.get_legend_handles_labels()
-    ax1.legend(l1 + l2, lb1 + lb2, loc="upper left", frameon=True, facecolor="white", framealpha=0.95)
+    ax1.legend(l1 + l2, lb1 + lb2, loc="upper center", ncol=2, frameon=True, facecolor="white", framealpha=0.95, fontsize=9.8)
 
     fig.suptitle("IEEE-CIS Fraud Detection Challenge: Imbalance & Concept Drift", fontsize=16, fontweight="bold", y=0.98)
-    plt.tight_layout(rect=[0, 0, 1, 0.94])
+    fig.subplots_adjust(top=0.85, bottom=0.13, left=0.07, right=0.93, wspace=0.26)
     plt.savefig(ASSETS_DIR / "01_problem_challenge_drift.png", dpi=300)
     plt.close()
 
@@ -617,9 +619,10 @@ def fig_09_xai_shap_waterfall_cases():
 
         for y_i, (l, w, v) in enumerate(zip(lefts, widths, vals)):
             sign = "+" if v >= 0 else ""
-            txt_x = l + w + 0.012
+            txt_x = l + w + 0.014
             ax.text(txt_x, y_i, f"{sign}{v*100:.1f}%", va="center", fontsize=8.5, fontweight="bold",
-                    color=CORAL if v >= 0 else BLUE)
+                    color=CORAL if v >= 0 else BLUE,
+                    bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.88))
 
         is_fraud_lbl = "TRUE FRAUD" if case["true_label"] == 1 else "TRUE LEGIT"
         badge_col = CORAL if case["true_label"] == 1 else GREEN
@@ -679,6 +682,83 @@ def fig_10_kaggle_generalization_card():
     plt.close()
 
 
+def fig_11_why_adjust_data_flow():
+    print("[11/11] Building 11_why_adjust_data_flow.png...")
+    fig, ax = plt.subplots(figsize=(15.0, 7.2), dpi=300)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 68)
+    ax.axis("off")
+
+    ax.text(50, 65.2, "Why Every Data Adjustment Was Essential for Deep Learning Generalization",
+            ha="center", va="center", fontsize=16.5, fontweight="bold", color=NAVY)
+    ax.text(50, 62.0, "Tracing Each Raw IEEE-CIS Failure Mode -> Structural Adjustment -> Verified Empirical Impact",
+            ha="center", va="center", fontsize=11.5, color=MUTED)
+
+    # Column Headers
+    headers = [
+        (16.5, "1. RAW DATA FAILURE MODE", CORAL, "#FFF1F2"),
+        (50.0, "2. OUR ZERO-LEAKAGE ADJUSTMENT", BLUE, "#EFF6FF"),
+        (83.5, "3. VERIFIED EMPIRICAL IMPACT", TEAL, "#F0FDFA"),
+    ]
+    for cx, label, ec, fc in headers:
+        pill = FancyBboxPatch((cx - 14.5, 56.2), 29.0, 3.6,
+                              boxstyle="round,pad=0.25,rounding_size=0.9", fc=fc, ec=ec, lw=1.4)
+        ax.add_patch(pill)
+        ax.text(cx, 58.0, label, ha="center", va="center", fontsize=10.5, fontweight="bold", color=ec)
+
+    rows = [
+        (
+            "18 Numeric-Coded Entity IDs\n(card1-5, addr1-2, id_13..32)\nFalse numeric order breaks linear math",
+            "Separated 49 Semantic Categoricals\n-> Entity Embedding Lookups\n+ Kept 8 Missingness Flags (NaN=Signal)",
+            "+0.0447 Val ROC-AUC Lift\n(0.8409 Logistic -> 0.8856 Entity NN)\nZero fake integer distances",
+            BLUE,
+        ),
+        (
+            "339 Collinear V-Cols & Power Tails\nNaive PCA + heavy dollar skew hit\nexplosive Test |z| = 1,514.4",
+            "15-Cluster Signed-Log1p V-PCA (75)\n+ Non-NaN RankGauss + Post-Scaler\n(Imputes 0.0 AFTER scaling, |z| <= 8.0)",
+            "BatchNorm & Gradients Stabilized\nV-PCA drives 15.6% PR-AUC Share\nVal shift stabilized cleanly",
+            TEAL,
+        ),
+        (
+            "Software Version Drift Over Time\nChrome 63->70 & iOS 11->12 turned\n81.8% of Test id_31 into random OOV",
+            "0%-OOV Browser / OS / Brand Parsers\n+ Frequency Threshold (min>=3 / 10)\nso __UNSEEN__ receives real gradients",
+            "0.0% Family OOV on Future Test\n+0.0052 Val ROC on identical NN\nResists 1-year Kaggle Private drift",
+            CORAL,
+        ),
+        (
+            "Stateless Rows & 1.6M Rare IDs\nSingle rows miss burst retries;\ncompound IDs overfit in 2 epochs",
+            "50 Causal [t-W, t) Velocity Signals\n+ TrainSplit 5-Fold OOF TE (m=25)\n+ Pruned card1_addr1/Pemail Embeddings",
+            "-60% Model Size (11.1 -> 4.26 MB)\nSingle Anti-Mem DCN -> 0.9044 ROC\n4-DCN Blend -> 0.9062 Val / 0.9010 LB",
+            PURPLE,
+        ),
+    ]
+
+    row_y_centers = [48.0, 34.5, 21.0, 7.5]
+    box_h = 10.6
+
+    for y_c, (c1, c2, c3, accent) in zip(row_y_centers, rows):
+        y0 = y_c - box_h / 2
+        boxes = [
+            (2.0, 29.0, c1, "#FFF1F2", CORAL, "#7F1D1D"),
+            (35.5, 29.0, c2, "#EFF6FF", accent, NAVY),
+            (69.0, 29.0, c3, "#ECFDF5", GREEN, "#065F46"),
+        ]
+        for bx, bw, txt, fc, ec, tc in boxes:
+            patch = FancyBboxPatch((bx, y0), bw, box_h,
+                                   boxstyle="round,pad=0.3,rounding_size=1.1", fc=fc, ec=ec, lw=1.6)
+            ax.add_patch(patch)
+            ax.text(bx + bw / 2, y_c, txt, ha="center", va="center",
+                    fontsize=9.8, fontweight="bold", color=tc, linespacing=1.42)
+
+        for ax1, ax2 in [(31.4, 35.1), (64.9, 68.6)]:
+            ax.annotate("", xy=(ax2, y_c), xytext=(ax1, y_c),
+                        arrowprops=dict(arrowstyle="-|>,head_length=0.65,head_width=0.4", lw=2.2, color=accent))
+
+    plt.tight_layout()
+    plt.savefig(ASSETS_DIR / "11_why_adjust_data_flow.png", dpi=300)
+    plt.close()
+
+
 def build_all():
     fig_01_problem_challenge_drift()
     fig_02_domain_data_discoveries()
@@ -693,7 +773,8 @@ def build_all():
     else:
         print("[!] XAI CSVs not generated yet; run src/explainability_shap.py first for figs 07-09.")
     fig_10_kaggle_generalization_card()
-    print(f"\n[SUCCESS] All high-res presentation assets saved in: {ASSETS_DIR}")
+    fig_11_why_adjust_data_flow()
+    print(f"\n[SUCCESS] All 11 high-res presentation assets saved in: {ASSETS_DIR}")
 
 
 if __name__ == "__main__":

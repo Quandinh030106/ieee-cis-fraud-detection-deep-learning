@@ -81,7 +81,7 @@ This project delivers an end-to-end, leakage-free empirical investigation and de
 │   └── scan_anomalies.py              # Sentinel, clock-drift & null auditor
 ├── outputs/
 │   ├── figures/                       # Publication-grade PNG charts
-│   ├── presentation_assets/           # 10 slide-ready 300 DPI PNG visuals for Canva/PPTX
+│   ├── presentation_assets/           # 11 slide-ready 300 DPI PNG visuals for Canva/PPTX
 │   ├── ks_test_results.csv            # 382 numerical features ranked by KS stat
 │   ├── iv_results.csv                 # 49 categorical features ranked by IV
 │   ├── v_clusters_summary.csv         # 15 V-clusters summary table
@@ -93,7 +93,7 @@ This project delivers an end-to-end, leakage-free empirical investigation and de
 │   ├── xai_shap_summary.csv           # Antithetic Monte-Carlo SHAP feature ranking
 │   ├── xai_shap_beeswarm_data.csv     # Per-sample SHAP values & normalized intensities
 │   ├── xai_case_studies.json          # Local SHAP waterfall decompositions (3 cases)
-│   ├── DS201_Fraud_Detection_Slides.pptx # Complete 13-slide 16:9 PowerPoint presentation
+│   ├── DS201_Fraud_Detection_Slides.pptx # Complete 16-slide 16:9 PowerPoint presentation
 │   └── CANVA_SLIDE_GUIDE.md           # Canva assembly blueprint & Q&A defense sheet
 ├── report/
 │   └── main.tex                       # IEEE Conference LaTeX paper
@@ -113,8 +113,8 @@ This project delivers an end-to-end, leakage-free empirical investigation and de
 │   ├── generate_submission.py          # Baseline VPCA Kaggle submission generator
 │   ├── generate_enriched_submission.py # Enriched DCN Ensemble Kaggle submission generator
 │   ├── explainability_shap.py          # Pillar Permutation, IG & Monte-Carlo SHAP XAI suite
-│   ├── build_presentation_assets.py    # 300 DPI presentation visual generator (10 PNGs)
-│   └── build_pptx_deck.py              # Automated 13-slide 16:9 PowerPoint deck builder
+│   ├── build_presentation_assets.py    # 300 DPI presentation visual generator (11 PNGs)
+│   └── build_pptx_deck.py              # Automated 16-slide 16:9 PowerPoint deck builder
 ├── .gitignore                         # Configured to protect against bulky raw CSVs
 ├── requirements.txt                   # Dependency environment specification
 └── README.md                          # Comprehensive project documentation
@@ -163,7 +163,7 @@ python src/run_enriched_experiments.py
 python src/run_regularized_tuning.py
 python src/generate_enriched_submission.py
 
-# Explainable AI (XAI) & Presentation Suite (SHAP, 300 DPI Canva PNGs, 13-Slide PPTX)
+# Explainable AI (XAI) & Presentation Suite (SHAP, 300 DPI Canva PNGs, 16-Slide PPTX)
 python src/explainability_shap.py
 python src/build_presentation_assets.py
 python src/build_pptx_deck.py
@@ -178,8 +178,8 @@ python src/build_pptx_deck.py
    - **Embedding-Space Integrated Gradients ($N=2,048$) & Antithetic Monte-Carlo SHAP ($N=240$):** Confirms top individual risk drivers (`oof_te_card1_addr1`, `oof_te_card1_Pemail`, `C1_logdiff_C13`, `C2_logdiff_C14`, `C11`) align monotonically with domain intuition.
    - **Local Transaction Waterfalls (`outputs/xai_case_studies.json`):** Decomposes exact fraud detections (`TransactionID 3522630` at `97.8%`, `3431896` at `78.5%`) and safe clearance (`3429912` at `1.3%`) from baseline $\phi_0 = 4.60\%$.
 2. **Presentation Deck & Canva Visual Assets**:
-   - Ready-to-present 13-slide 16:9 PowerPoint deck at [`outputs/DS201_Fraud_Detection_Slides.pptx`](outputs/DS201_Fraud_Detection_Slides.pptx).
-   - 10 clean 300 DPI slide-ready visuals in `outputs/presentation_assets/` paired with [`outputs/CANVA_SLIDE_GUIDE.md`](outputs/CANVA_SLIDE_GUIDE.md).
+   - Ready-to-present 16-slide 16:9 PowerPoint deck at [`outputs/DS201_Fraud_Detection_Slides.pptx`](outputs/DS201_Fraud_Detection_Slides.pptx) using `Bahnschrift` + `Segoe UI` typography and dedicated data-adjustment rationale slides.
+   - 11 clean 300 DPI slide-ready visuals in `outputs/presentation_assets/` paired with [`outputs/CANVA_SLIDE_GUIDE.md`](outputs/CANVA_SLIDE_GUIDE.md).
 
 ---
 
