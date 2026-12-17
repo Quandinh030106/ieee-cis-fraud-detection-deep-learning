@@ -1,0 +1,22 @@
+feature,pillar,mean_abs_shap
+Other_359_Features,Remaining Coalition,0.10309605619480129
+oof_te_card1_addr1,OOF Risk & Entity Profiles,0.032412277942426335
+oof_te_card1_Pemail,OOF Risk & Entity Profiles,0.02607616551278625
+C1_logdiff_C13,C-Count Ratios & Velocity,0.012538552700988168
+C2_logdiff_C14,C-Count Ratios & Velocity,0.010509377629302133
+C11,C-Count Ratios & Velocity,0.008633930499335595
+C6_logdiff_C11,C-Count Ratios & Velocity,0.0047986512238470305
+oof_te_DeviceInfo,OOF Risk & Entity Profiles,0.004588806913195487
+browser_ver_num,Hardware & OOV Parsers,0.004521521232129693
+oof_te_card1,OOF Risk & Entity Profiles,0.0037761943648414054
+C13,C-Count Ratios & Velocity,0.003364890797723395
+C1,C-Count Ratios & Velocity,0.003296033315088909
+VPCA_cluster_12_c1,Clean V-PCA & Top-V,0.0031542239056822534
+card1,"Card, Addr & Email Embeddings",0.0031161282051859096
+tr_freq_P_emaildomain,OOF Risk & Entity Profiles,0.0026899017269024625
+tr_freq_card1_addr1,OOF Risk & Entity Profiles,0.00249661251351548
+C1_div_C13,C-Count Ratios & Velocity,0.002320734544560156
+tr_freq_card1_Pemail,OOF Risk & Entity Profiles,0.0022850816856565272
+VPCA_cluster_10_c4,Clean V-PCA & Top-V,0.0020788912183100686
+amt_is_fx_decimal,"Amt FX, Clock & M-Flags",0.0009317856368919211
+uid_dt_prev_log,Causal Streaming Velocity,0.0006555459441539524

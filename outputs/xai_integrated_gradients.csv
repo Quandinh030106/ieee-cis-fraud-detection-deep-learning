@@ -1,0 +1,380 @@
+feature,type,pillar,mean_abs_ig
+oof_te_card1_addr1,numerical,OOF Risk & Entity Profiles,1.5830368846654892
+oof_te_card1_Pemail,numerical,OOF Risk & Entity Profiles,0.9319581352174282
+C1_logdiff_C13,numerical,C-Count Ratios & Velocity,0.6268384195864201
+tr_freq_card1_addr1,numerical,OOF Risk & Entity Profiles,0.4352085255086422
+C2_logdiff_C14,numerical,C-Count Ratios & Velocity,0.35710297524929047
+C11,numerical,C-Count Ratios & Velocity,0.32291080616414547
+VPCA_cluster_12_c1,numerical,Clean V-PCA & Top-V,0.23001349437981844
+tr_freq_P_emaildomain,numerical,OOF Risk & Entity Profiles,0.22778604738414288
+oof_te_card1,numerical,OOF Risk & Entity Profiles,0.21414405945688486
+browser_ver_num,numerical,Hardware & OOV Parsers,0.2070379825308919
+VPCA_cluster_10_c4,numerical,Clean V-PCA & Top-V,0.1977336024865508
+C6_logdiff_C11,numerical,C-Count Ratios & Velocity,0.19219579361379147
+C13,numerical,C-Count Ratios & Velocity,0.19041460659354925
+C1,numerical,C-Count Ratios & Velocity,0.18807348236441612
+tr_freq_card1_Pemail,numerical,OOF Risk & Entity Profiles,0.18121899664402008
+oof_te_DeviceInfo,numerical,OOF Risk & Entity Profiles,0.17581097222864628
+card1,categorical,"Card, Addr & Email Embeddings",0.17580274119973183
+C1_div_C13,numerical,C-Count Ratios & Velocity,0.17113641276955605
+C1_div_C14,numerical,C-Count Ratios & Velocity,0.16688666306436062
+VPCA_cluster_4_c1,numerical,Clean V-PCA & Top-V,0.16392668429762125
+amt_per_D1,numerical,D-TimeDeltas & Drift,0.1625378578901291
+C13_logdiff_C14,numerical,C-Count Ratios & Velocity,0.15695707127451897
+C1_logdiff_C11,numerical,C-Count Ratios & Velocity,0.15585257951170206
+VPCA_cluster_14_c1,numerical,Clean V-PCA & Top-V,0.15347780287265778
+M_false_cnt,numerical,"Amt FX, Clock & M-Flags",0.15232106670737267
+id_02,numerical,Hardware & OOV Parsers,0.1522723059169948
+tr_freq_card1,numerical,OOF Risk & Entity Profiles,0.14836599305272102
+C1_logdiff_C2,numerical,C-Count Ratios & Velocity,0.14709889981895685
+VPCA_cluster_5_c2,numerical,Clean V-PCA & Top-V,0.1448098011314869
+VPCA_cluster_5_c4,numerical,Clean V-PCA & Top-V,0.14365480840206146
+VPCA_cluster_10_c1,numerical,Clean V-PCA & Top-V,0.14169322606176138
+VPCA_cluster_4_c2,numerical,Clean V-PCA & Top-V,0.1381289940327406
+uid_email_changed,numerical,Causal Streaming Velocity,0.13681302033364773
+oof_te_card2,numerical,OOF Risk & Entity Profiles,0.13337153941392899
+VPCA_cluster_11_c6,numerical,Clean V-PCA & Top-V,0.13237195368856192
+D1_minus_D2,numerical,D-TimeDeltas & Drift,0.1305184317752719
+C_sum_log,numerical,C-Count Ratios & Velocity,0.12998742330819368
+oof_te_R_emaildomain,numerical,OOF Risk & Entity Profiles,0.12884472263976932
+C2_div_C14,numerical,C-Count Ratios & Velocity,0.12844113633036613
+D15,numerical,D-TimeDeltas & Drift,0.12526188418269157
+VPCA_cluster_3_c2,numerical,Clean V-PCA & Top-V,0.12473414745181799
+D5_isna,numerical,Missingness Topology,0.12366891838610172
+P_eq_R_email,numerical,"Card, Addr & Email Embeddings",0.12279703095555305
+ca_cnt_604800s,numerical,Causal Streaming Velocity,0.12190769053995609
+dfp_dt_prev_log,numerical,Causal Streaming Velocity,0.12177172652445734
+C14,numerical,C-Count Ratios & Velocity,0.11795446183532476
+C2,numerical,C-Count Ratios & Velocity,0.11777411913499236
+id_17_num,numerical,Hardware & OOV Parsers,0.11730691697448492
+D1_minus_D10,numerical,D-TimeDeltas & Drift,0.11669913399964571
+tr_freq_DeviceInfo,numerical,OOF Risk & Entity Profiles,0.11651820177212358
+card5_num,numerical,"Card, Addr & Email Embeddings",0.11561121977865696
+D3_isna,numerical,Missingness Topology,0.11044033523648977
+C_zero_cnt,numerical,C-Count Ratios & Velocity,0.11030880222097039
+VPCA_cluster_14_c2,numerical,Clean V-PCA & Top-V,0.10963571444153786
+c1pe_cnt_86400s,numerical,Causal Streaming Velocity,0.10962874908000231
+M_true_cnt,numerical,"Amt FX, Clock & M-Flags",0.10953963594511151
+P_email_isna,numerical,Missingness Topology,0.10840180981904268
+D12,numerical,D-TimeDeltas & Drift,0.10837756702676415
+device_is_generic,numerical,Hardware & OOV Parsers,0.10815649293363094
+D13_isna,numerical,Missingness Topology,0.10780743649229407
+amt_is_whole_dollar,numerical,"Amt FX, Clock & M-Flags",0.10642211977392435
+VPCA_cluster_13_c3,numerical,Clean V-PCA & Top-V,0.10591902304440737
+D11,numerical,D-TimeDeltas & Drift,0.10531012248247862
+VPCA_cluster_9_c5,numerical,Clean V-PCA & Top-V,0.10492186597548425
+C1_div_C2,numerical,C-Count Ratios & Velocity,0.10345389973372221
+VPCA_cluster_12_c4,numerical,Clean V-PCA & Top-V,0.10251338966190815
+amt_logratio_P_emaildomain,numerical,OOF Risk & Entity Profiles,0.10242401156574488
+VPCA_cluster_2_c3,numerical,Clean V-PCA & Top-V,0.10134206805378199
+VPCA_cluster_13_c6,numerical,Clean V-PCA & Top-V,0.10086575895547867
+uid_amt_is_first_tx,numerical,Causal Streaming Velocity,0.10082556307315826
+VPCA_cluster_13_c5,numerical,Clean V-PCA & Top-V,0.10024562384933233
+C1_logdiff_C14,numerical,C-Count Ratios & Velocity,0.1000961335375905
+VPCA_cluster_14_c3,numerical,Clean V-PCA & Top-V,0.09931223560124636
+id_01_isna,numerical,Missingness Topology,0.09913782496005297
+VPCA_cluster_11_c3,numerical,Clean V-PCA & Top-V,0.09878672962076962
+raw_V201_slog,numerical,Clean V-PCA & Top-V,0.09833388170227408
+uid_cnt_604800s,numerical,Causal Streaming Velocity,0.09822582174092531
+C5,numerical,C-Count Ratios & Velocity,0.09505606256425381
+amt_cents,numerical,"Amt FX, Clock & M-Flags",0.09400215651839972
+D2_isna,numerical,Missingness Topology,0.09381037950515747
+tx_hour_sin,numerical,"Amt FX, Clock & M-Flags",0.09363256394863129
+VPCA_cluster_2_c1,numerical,Clean V-PCA & Top-V,0.09229062777012587
+uid_amt_dt_prev_log,numerical,Causal Streaming Velocity,0.09180233906954527
+dfp_card_changed,numerical,Causal Streaming Velocity,0.09140155091881752
+id_04,numerical,Hardware & OOV Parsers,0.09131377749145031
+D14,numerical,D-TimeDeltas & Drift,0.09084785263985395
+oof_te_P_emaildomain,numerical,OOF Risk & Entity Profiles,0.09057774301618338
+VPCA_cluster_6_c1,numerical,Clean V-PCA & Top-V,0.08851305348798633
+D3,numerical,D-TimeDeltas & Drift,0.08748132921755314
+addr1_num,numerical,"Card, Addr & Email Embeddings",0.08695141598582268
+VPCA_cluster_13_c4,numerical,Clean V-PCA & Top-V,0.08655772125348449
+VPCA_cluster_10_c3,numerical,Clean V-PCA & Top-V,0.08586063189432025
+tr_freq_addr1,numerical,OOF Risk & Entity Profiles,0.08585693314671516
+VPCA_cluster_12_c3,numerical,Clean V-PCA & Top-V,0.08578209928236902
+card2,categorical,"Card, Addr & Email Embeddings",0.08533404022455215
+TransactionAmt,numerical,"Amt FX, Clock & M-Flags",0.08517713425680995
+raw_V243_slog,numerical,Clean V-PCA & Top-V,0.0851640144828707
+c1pe_cnt_604800s,numerical,Causal Streaming Velocity,0.08432654663920403
+C7,numerical,C-Count Ratios & Velocity,0.08393091149628162
+D4_minus_D15,numerical,D-TimeDeltas & Drift,0.08356712060049176
+D7_isna,numerical,Missingness Topology,0.08303881902247667
+vblock_cluster_4_isna,numerical,Missingness Topology,0.08291503437794745
+VPCA_cluster_15_c1,numerical,Clean V-PCA & Top-V,0.08256879495456815
+id_19_num,numerical,Hardware & OOV Parsers,0.08199220523238182
+VPCA_cluster_5_c1,numerical,Clean V-PCA & Top-V,0.08174832165241241
+C9,numerical,C-Count Ratios & Velocity,0.08123512798920274
+ca_cnt_86400s,numerical,Causal Streaming Velocity,0.08098541758954525
+VPCA_cluster_4_c6,numerical,Clean V-PCA & Top-V,0.08076298981904984
+VPCA_cluster_6_c2,numerical,Clean V-PCA & Top-V,0.08047679672017694
+amt_is_95_99,numerical,"Amt FX, Clock & M-Flags",0.07995411101728678
+C1_div_C11,numerical,C-Count Ratios & Velocity,0.07962290570139885
+VPCA_cluster_14_c4,numerical,Clean V-PCA & Top-V,0.07879366539418697
+VPCA_cluster_2_c6,numerical,Clean V-PCA & Top-V,0.07854998204857111
+c1pe_cnt_3600s,numerical,Causal Streaming Velocity,0.07835124619305134
+VPCA_cluster_11_c5,numerical,Clean V-PCA & Top-V,0.0779907691758126
+amt_zscore_ProductCD,numerical,OOF Risk & Entity Profiles,0.07769991736859083
+VPCA_cluster_5_c6,numerical,Clean V-PCA & Top-V,0.07684719143435359
+D1,numerical,D-TimeDeltas & Drift,0.07638905709609389
+D6_isna,numerical,Missingness Topology,0.07610643957741559
+vblock_cluster_3_isna,numerical,Missingness Topology,0.07558601256459951
+uid_cnt_3600s,numerical,Causal Streaming Velocity,0.07519118674099445
+tx_dow_sin,numerical,"Amt FX, Clock & M-Flags",0.07488465681672096
+VPCA_cluster_6_c5,numerical,Clean V-PCA & Top-V,0.07473033806309104
+amt_logratio_ProductCD,numerical,OOF Risk & Entity Profiles,0.07413740502670407
+C6,numerical,C-Count Ratios & Velocity,0.07356960559263825
+id_13_num,numerical,Hardware & OOV Parsers,0.07355705928057432
+VPCA_cluster_13_c1,numerical,Clean V-PCA & Top-V,0.07338496018201113
+id_02_isna,numerical,Missingness Topology,0.07252388494089246
+VPCA_cluster_10_c2,numerical,Clean V-PCA & Top-V,0.07229349762201309
+VPCA_cluster_9_c3,numerical,Clean V-PCA & Top-V,0.07187097170390189
+VPCA_cluster_11_c2,numerical,Clean V-PCA & Top-V,0.07181308045983315
+D8,numerical,D-TimeDeltas & Drift,0.07147743622772396
+id_14_num,numerical,Hardware & OOV Parsers,0.07128299819305539
+C10,numerical,C-Count Ratios & Velocity,0.07119858986698091
+id_10,numerical,Hardware & OOV Parsers,0.07112116226926446
+C13_div_C14,numerical,C-Count Ratios & Velocity,0.07071990566328168
+D10,numerical,D-TimeDeltas & Drift,0.07069685962051153
+VPCA_cluster_3_c6,numerical,Clean V-PCA & Top-V,0.06859480123966932
+uid_amt_ratio_86400s,numerical,Causal Streaming Velocity,0.06822011154145002
+uid_cnt_86400s,numerical,Causal Streaming Velocity,0.06815989268943667
+id_13_isna,numerical,Missingness Topology,0.06795373046770692
+id_06,numerical,Hardware & OOV Parsers,0.06789482105523348
+VPCA_cluster_13_c2,numerical,Clean V-PCA & Top-V,0.06772040016949177
+VPCA_cluster_3_c3,numerical,Clean V-PCA & Top-V,0.06758484337478876
+VPCA_cluster_4_c5,numerical,Clean V-PCA & Top-V,0.06752203078940511
+tx_dow_cos,numerical,"Amt FX, Clock & M-Flags",0.06709497980773449
+vblock_cluster_5_isna,numerical,Missingness Topology,0.06709397537633777
+ca_email_changed,numerical,Causal Streaming Velocity,0.06705891992896795
+C12,numerical,C-Count Ratios & Velocity,0.06647115061059594
+D1_minus_D15,numerical,D-TimeDeltas & Drift,0.06646654009819031
+card3_num,numerical,"Card, Addr & Email Embeddings",0.06576308561488986
+amt_logratio_card1,numerical,OOF Risk & Entity Profiles,0.06499411165714264
+VPCA_cluster_3_c5,numerical,Clean V-PCA & Top-V,0.06480456190183759
+D5,numerical,D-TimeDeltas & Drift,0.0646894071251154
+id_05_isna,numerical,Missingness Topology,0.06463182158768177
+VPCA_cluster_2_c4,numerical,Clean V-PCA & Top-V,0.06392328767105937
+raw_V274_slog,numerical,Clean V-PCA & Top-V,0.06374087324365973
+raw_V263_slog,numerical,Clean V-PCA & Top-V,0.0627866848371923
+amt_logratio_card1_addr1,numerical,OOF Risk & Entity Profiles,0.06278158770874143
+M_na_cnt,numerical,"Amt FX, Clock & M-Flags",0.06241233320906758
+tx_hour_cos,numerical,"Amt FX, Clock & M-Flags",0.06214048666879535
+VPCA_cluster_11_c1,numerical,Clean V-PCA & Top-V,0.06210519257001579
+D10_minus_D15,numerical,D-TimeDeltas & Drift,0.06167965242639184
+c1_amt_ratio_604800s,numerical,Causal Streaming Velocity,0.06094645336270332
+tr_freq_R_emaildomain,numerical,OOF Risk & Entity Profiles,0.060788639821112156
+D12_isna,numerical,Missingness Topology,0.06055462150834501
+D4_minus_D10,numerical,D-TimeDeltas & Drift,0.060319849755614996
+VPCA_cluster_1_c5,numerical,Clean V-PCA & Top-V,0.06006959127262235
+D4,numerical,D-TimeDeltas & Drift,0.05950414901599288
+VPCA_cluster_5_c3,numerical,Clean V-PCA & Top-V,0.05931978113949299
+uid_amt_ratio_604800s,numerical,Causal Streaming Velocity,0.05889646243304014
+R_email_isna,numerical,Missingness Topology,0.058887372724711895
+local_hour,numerical,"Amt FX, Clock & M-Flags",0.05884485086426139
+id_06_isna,numerical,Missingness Topology,0.058660735143348575
+c1_cnt_86400s,numerical,Causal Streaming Velocity,0.0584840914234519
+uid_amt_cnt_604800s,numerical,Causal Streaming Velocity,0.05797304026782513
+vblock_cluster_1_isna,numerical,Missingness Topology,0.05796505883336067
+raw_V232_slog,numerical,Clean V-PCA & Top-V,0.05784735316410661
+n_na_trans,numerical,Missingness Topology,0.05778931453824043
+uid_amt_cnt_86400s,numerical,Causal Streaming Velocity,0.05771817499771714
+uid_device_changed,numerical,Causal Streaming Velocity,0.05663963966071606
+raw_V264_slog,numerical,Clean V-PCA & Top-V,0.05630051949992776
+VPCA_cluster_9_c2,numerical,Clean V-PCA & Top-V,0.05623290251241997
+card2_num,numerical,"Card, Addr & Email Embeddings",0.05622601788491011
+VPCA_cluster_11_c4,numerical,Clean V-PCA & Top-V,0.05601330241188407
+uid_dt_prev_log,numerical,Causal Streaming Velocity,0.05592310056090355
+id_20_num,numerical,Hardware & OOV Parsers,0.0558023564517498
+amt_zscore_P_emaildomain,numerical,OOF Risk & Entity Profiles,0.05552225327119231
+id_09,numerical,Hardware & OOV Parsers,0.054710413358407095
+VPCA_cluster_6_c6,numerical,Clean V-PCA & Top-V,0.05458158254623413
+VPCA_cluster_2_c5,numerical,Clean V-PCA & Top-V,0.05430132010951638
+n_na_v,numerical,Missingness Topology,0.054154962534084916
+raw_V51_slog,numerical,Clean V-PCA & Top-V,0.05386296333745122
+VPCA_cluster_4_c3,numerical,Clean V-PCA & Top-V,0.05343063082545996
+D8_isna,numerical,Missingness Topology,0.05317791854031384
+amt_is_fx_decimal,numerical,"Amt FX, Clock & M-Flags",0.05291076912544668
+amt_zscore_card1,numerical,OOF Risk & Entity Profiles,0.05255537899211049
+dfp_is_first_tx,numerical,Causal Streaming Velocity,0.05251552816480398
+VPCA_cluster_9_c4,numerical,Clean V-PCA & Top-V,0.052372642676346004
+n_na_ident,numerical,Missingness Topology,0.0523018236272037
+raw_V52_slog,numerical,Clean V-PCA & Top-V,0.05163052259013057
+VPCA_cluster_1_c2,numerical,Clean V-PCA & Top-V,0.05141387274488807
+D7,numerical,D-TimeDeltas & Drift,0.05041617888491601
+D9_isna,numerical,Missingness Topology,0.050237759947776794
+VPCA_cluster_12_c2,numerical,Clean V-PCA & Top-V,0.049904400715604424
+oof_te_addr1,numerical,OOF Risk & Entity Profiles,0.0493733799085021
+oof_te_ProductCD,numerical,OOF Risk & Entity Profiles,0.04935499373823404
+VPCA_cluster_3_c1,numerical,Clean V-PCA & Top-V,0.04932902241125703
+raw_V257_slog,numerical,Clean V-PCA & Top-V,0.04925847705453634
+uid_is_first_tx,numerical,Causal Streaming Velocity,0.04914451064541936
+id_01,numerical,Hardware & OOV Parsers,0.04909800458699465
+D6,numerical,D-TimeDeltas & Drift,0.04862937005236745
+VPCA_cluster_9_c1,numerical,Clean V-PCA & Top-V,0.048540154471993446
+tr_freq_card2,numerical,OOF Risk & Entity Profiles,0.04844906320795417
+raw_V246_slog,numerical,Clean V-PCA & Top-V,0.048028794350102544
+P_is_anon_mail,numerical,"Card, Addr & Email Embeddings",0.0476934383623302
+D2,numerical,D-TimeDeltas & Drift,0.0471754907630384
+vblock_cluster_7_isna,numerical,Missingness Topology,0.04713448276743293
+VPCA_cluster_6_c3,numerical,Clean V-PCA & Top-V,0.04687094176188111
+card1_num,numerical,"Card, Addr & Email Embeddings",0.04673575796186924
+ca_dt_prev_log,numerical,Causal Streaming Velocity,0.04661609185859561
+amt_zscore_card1_addr1,numerical,OOF Risk & Entity Profiles,0.04629958234727383
+D4_isna,numerical,Missingness Topology,0.046051434241235256
+vblock_cluster_9_isna,numerical,Missingness Topology,0.04596255300566554
+c1_cnt_3600s,numerical,Causal Streaming Velocity,0.04560726089403033
+VPCA_cluster_5_c5,numerical,Clean V-PCA & Top-V,0.04559493903070688
+uid_amt_cnt_3600s,numerical,Causal Streaming Velocity,0.045187050476670265
+dist1_isna,numerical,Missingness Topology,0.045075029134750366
+c1_cnt_604800s,numerical,Causal Streaming Velocity,0.04499356262385845
+P_is_free_mail,numerical,"Card, Addr & Email Embeddings",0.04492663545534015
+local_hour_cos,numerical,"Amt FX, Clock & M-Flags",0.044922662898898125
+amt_zscore_card4,numerical,OOF Risk & Entity Profiles,0.04483912652358413
+D15_isna,numerical,Missingness Topology,0.04435891751199961
+VPCA_cluster_8_c1,numerical,Clean V-PCA & Top-V,0.04435776034370065
+c1_amt_ratio_86400s,numerical,Causal Streaming Velocity,0.0443088854663074
+VPCA_cluster_7_c1,numerical,Clean V-PCA & Top-V,0.04417841020040214
+M6,categorical,"Amt FX, Clock & M-Flags",0.0439871302805841
+D10_isna,numerical,Missingness Topology,0.04387209331616759
+VPCA_cluster_3_c4,numerical,Clean V-PCA & Top-V,0.04367551254108548
+C4,numerical,C-Count Ratios & Velocity,0.04367129830643535
+has_ident,numerical,Missingness Topology,0.043481068685650826
+VPCA_cluster_1_c6,numerical,Clean V-PCA & Top-V,0.04227692075073719
+C8,numerical,C-Count Ratios & Velocity,0.04188983468338847
+id_32_num,numerical,Hardware & OOV Parsers,0.04143545916303992
+dist2_isna,numerical,Missingness Topology,0.041433168575167656
+res_isna,numerical,Missingness Topology,0.04092171438969672
+dfp_cnt_3600s,numerical,Causal Streaming Velocity,0.04081451240926981
+VPCA_cluster_1_c4,numerical,Clean V-PCA & Top-V,0.0405432041734457
+ca_amt_ratio_604800s,numerical,Causal Streaming Velocity,0.04007156635634601
+os_ver_num,numerical,Hardware & OOV Parsers,0.04004984605126083
+c1pe_dt_prev_log,numerical,Causal Streaming Velocity,0.039760759100317955
+id_14_isna,numerical,Missingness Topology,0.03935710247606039
+D11_isna,numerical,Missingness Topology,0.039217162411659956
+C6_div_C11,numerical,C-Count Ratios & Velocity,0.03908733883872628
+id_11,numerical,Hardware & OOV Parsers,0.0390415865695104
+raw_V229_slog,numerical,Clean V-PCA & Top-V,0.03882756852544844
+VPCA_cluster_6_c4,numerical,Clean V-PCA & Top-V,0.038595971651375294
+raw_V219_slog,numerical,Clean V-PCA & Top-V,0.03849687264300883
+raw_V231_slog,numerical,Clean V-PCA & Top-V,0.038364698411896825
+id_05,numerical,Hardware & OOV Parsers,0.03822480421513319
+c1_dt_prev_log,numerical,Causal Streaming Velocity,0.03797798394225538
+VPCA_cluster_2_c2,numerical,Clean V-PCA & Top-V,0.03768875962123275
+VPCA_cluster_4_c4,numerical,Clean V-PCA & Top-V,0.03738696360960603
+dist1,numerical,Other,0.03709866921417415
+D13,numerical,D-TimeDeltas & Drift,0.03703451564069837
+VPCA_cluster_1_c3,numerical,Clean V-PCA & Top-V,0.03686258848756552
+C3,numerical,C-Count Ratios & Velocity,0.03665243601426482
+ca_amt_ratio_86400s,numerical,Causal Streaming Velocity,0.03646216564811766
+VPCA_cluster_7_c3,numerical,Clean V-PCA & Top-V,0.03570481762290001
+raw_V258_slog,numerical,Clean V-PCA & Top-V,0.035221094731241465
+d9_vs_utc_diff,numerical,D-TimeDeltas & Drift,0.03519317274913192
+P_email_provider,categorical,"Card, Addr & Email Embeddings",0.03467300068587065
+ProductCD_card6_cat,categorical,"Card, Addr & Email Embeddings",0.034643521066755056
+D14_isna,numerical,Missingness Topology,0.03454524581320584
+VPCA_cluster_15_c3,numerical,Clean V-PCA & Top-V,0.03422298328951001
+raw_V217_slog,numerical,Clean V-PCA & Top-V,0.034172354033216834
+amt_logratio_card4,numerical,OOF Risk & Entity Profiles,0.03354309545829892
+dfp_cnt_604800s,numerical,Causal Streaming Velocity,0.03327651647850871
+raw_V275_slog,numerical,Clean V-PCA & Top-V,0.033197545912116766
+uid_amt_ratio_3600s,numerical,Causal Streaming Velocity,0.03308832668699324
+id_03,numerical,Hardware & OOV Parsers,0.03307621509884484
+raw_V233_slog,numerical,Clean V-PCA & Top-V,0.03276975709013641
+dfp_cnt_86400s,numerical,Causal Streaming Velocity,0.03273190534673631
+raw_V230_slog,numerical,Clean V-PCA & Top-V,0.032565542263910174
+ca_cnt_3600s,numerical,Causal Streaming Velocity,0.032343114260584116
+c1pe_amt_diff_prev,numerical,Causal Streaming Velocity,0.031163480831310153
+res_aspect,numerical,Hardware & OOV Parsers,0.030071767629124224
+id_31,categorical,Hardware & OOV Parsers,0.029811013722792268
+addr1,categorical,"Card, Addr & Email Embeddings",0.028621374629437923
+c1_amt_diff_prev,numerical,Causal Streaming Velocity,0.028372368309646845
+vblock_cluster_11_isna,numerical,Missingness Topology,0.02806860371492803
+ca_amt_diff_prev,numerical,Causal Streaming Velocity,0.027706028195098042
+c1pe_amt_ratio_604800s,numerical,Causal Streaming Velocity,0.02768668974749744
+VPCA_cluster_7_c2,numerical,Clean V-PCA & Top-V,0.02750615810509771
+id_20,categorical,Hardware & OOV Parsers,0.02740907296538353
+ProductCD_email_match_cat,categorical,"Card, Addr & Email Embeddings",0.02704288240056485
+D9,numerical,D-TimeDeltas & Drift,0.026461906731128693
+M5,categorical,"Amt FX, Clock & M-Flags",0.02645614859648049
+c1pe_amt_ratio_86400s,numerical,Causal Streaming Velocity,0.026209644973278046
+VPCA_cluster_15_c2,numerical,Clean V-PCA & Top-V,0.026169549208134413
+id_19,categorical,Hardware & OOV Parsers,0.02546836284454912
+raw_V218_slog,numerical,Clean V-PCA & Top-V,0.025463156634941697
+VPCA_cluster_1_c1,numerical,Clean V-PCA & Top-V,0.024890457279980183
+id_07,numerical,Hardware & OOV Parsers,0.02454072650289163
+raw_V265_slog,numerical,Clean V-PCA & Top-V,0.024479998042806983
+VPCA_cluster_8_c2,numerical,Clean V-PCA & Top-V,0.024000177159905434
+P_emaildomain,categorical,"Card, Addr & Email Embeddings",0.02310760342516005
+id_18_num,numerical,Hardware & OOV Parsers,0.0221902058692649
+uid_amt_diff_prev,numerical,Causal Streaming Velocity,0.02195739164017141
+c1pe_amt_ratio_3600s,numerical,Causal Streaming Velocity,0.021829270059242845
+VPCA_cluster_15_c4,numerical,Clean V-PCA & Top-V,0.02144461596617475
+res_width,numerical,Hardware & OOV Parsers,0.02133769087959081
+DeviceInfo,categorical,Hardware & OOV Parsers,0.02103026839904487
+vblock_cluster_2_isna,numerical,Missingness Topology,0.020570641616359353
+ca_amt_ratio_3600s,numerical,Causal Streaming Velocity,0.020164821995422244
+local_hour_sin,numerical,"Amt FX, Clock & M-Flags",0.019862963003106415
+res_pixels_log,numerical,Hardware & OOV Parsers,0.019671433954499662
+res_height,numerical,Hardware & OOV Parsers,0.01935086934827268
+VPCA_cluster_8_c3,numerical,Clean V-PCA & Top-V,0.01906582561787218
+dist2,numerical,Other,0.017917494784342125
+c1_amt_ratio_3600s,numerical,Causal Streaming Velocity,0.017843457986600697
+card5,categorical,"Card, Addr & Email Embeddings",0.017364114988595247
+D3_minus_D5,numerical,D-TimeDeltas & Drift,0.017161084339022636
+M_true_ratio,numerical,"Amt FX, Clock & M-Flags",0.016320323920808733
+ca_is_first_tx,numerical,Causal Streaming Velocity,0.015994499321095645
+M3,categorical,"Amt FX, Clock & M-Flags",0.014684540103189647
+id_33,categorical,Hardware & OOV Parsers,0.01430032035568729
+R_emaildomain,categorical,"Card, Addr & Email Embeddings",0.014202540856786072
+R_email_provider,categorical,"Card, Addr & Email Embeddings",0.013298235717229545
+tx_dow_cat,categorical,"Amt FX, Clock & M-Flags",0.013194511062465608
+browser_family,categorical,Hardware & OOV Parsers,0.012485478888265789
+addr2_num,numerical,"Card, Addr & Email Embeddings",0.011945512844249606
+M4,categorical,"Amt FX, Clock & M-Flags",0.010335473692975938
+M2,categorical,"Amt FX, Clock & M-Flags",0.009553193754982203
+id_35,categorical,Hardware & OOV Parsers,0.009371861931867898
+id_18,categorical,Hardware & OOV Parsers,0.009097206988371909
+M8,categorical,"Amt FX, Clock & M-Flags",0.008967413799837232
+c1pe_is_first_tx,numerical,Causal Streaming Velocity,0.008881527872290462
+id_36,categorical,Hardware & OOV Parsers,0.008667021349538118
+M9,categorical,"Amt FX, Clock & M-Flags",0.008336494211107492
+tx_hour_cat,categorical,"Amt FX, Clock & M-Flags",0.007461097149644047
+id_08,numerical,Hardware & OOV Parsers,0.007053694371279562
+id_13,categorical,Hardware & OOV Parsers,0.00691525379079394
+id_21_num,numerical,Hardware & OOV Parsers,0.006758260013157269
+c1_is_first_tx,numerical,Causal Streaming Velocity,0.006689152796752751
+email_match_status,categorical,"Card, Addr & Email Embeddings",0.006333566037937999
+id_30,categorical,Hardware & OOV Parsers,0.006294571328908205
+addr2,categorical,"Card, Addr & Email Embeddings",0.005928216938627884
+DeviceType,categorical,Hardware & OOV Parsers,0.005906178499571979
+id_25_num,numerical,Hardware & OOV Parsers,0.005841142738063354
+id_17,categorical,Hardware & OOV Parsers,0.005750988610088825
+M7,categorical,"Amt FX, Clock & M-Flags",0.0056429943651892245
+device_brand,categorical,Hardware & OOV Parsers,0.0042011350160464644
+id_15,categorical,Hardware & OOV Parsers,0.004143599246162921
+id_12,categorical,Hardware & OOV Parsers,0.004068275273311883
+card4,categorical,"Card, Addr & Email Embeddings",0.004056866775499657
+id_29,categorical,Hardware & OOV Parsers,0.004043590422952548
+card3,categorical,"Card, Addr & Email Embeddings",0.003964323317632079
+id_14,categorical,Hardware & OOV Parsers,0.003511056740535423
+browser_is_mobile,categorical,Hardware & OOV Parsers,0.003188746122759767
+id_38,categorical,Hardware & OOV Parsers,0.00310505302331876
+id_28,categorical,Hardware & OOV Parsers,0.002809446566971019
+R_email_tld,categorical,"Card, Addr & Email Embeddings",0.002795328793581575
+id_37,categorical,Hardware & OOV Parsers,0.0026611447538016364
+id_32,categorical,Hardware & OOV Parsers,0.002526123498682864
+P_email_tld,categorical,"Card, Addr & Email Embeddings",0.002415318405837752
+card6,categorical,"Card, Addr & Email Embeddings",0.0023573126090923324
+id_16,categorical,Hardware & OOV Parsers,0.0020746857771882787
+ProductCD,categorical,"Amt FX, Clock & M-Flags",0.00202951866958756
+M1,categorical,"Amt FX, Clock & M-Flags",0.0018510053341742605
+os_family,categorical,Hardware & OOV Parsers,0.0012383639841573313
+id_34,categorical,Hardware & OOV Parsers,0.0011889833185705356
+id_25,categorical,Hardware & OOV Parsers,0.0006263782815949526
+id_21,categorical,Hardware & OOV Parsers,0.0005406755144576891
+id_24,categorical,Hardware & OOV Parsers,0.0005138838359926012
+id_23,categorical,Hardware & OOV Parsers,0.0005081136787339346
+id_26,categorical,Hardware & OOV Parsers,0.0005008871394238668
+id_22,categorical,Hardware & OOV Parsers,0.00028223387312209525
+id_27,categorical,Hardware & OOV Parsers,0.00012778786094713723

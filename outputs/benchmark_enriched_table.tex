@@ -1,0 +1,17 @@
+\begin{tabular}{lllrrrrrrrrrr}
+\toprule
+Model & Feature_Space & Loss_Function & ROC_AUC & PR_AUC & F1_Score & Precision & Recall & TP & FP & FN & TN & Optimal_Threshold \\
+\midrule
+Logistic Regression (Baseline) & V15 Numerical Only & Weighted Cross-Entropy & 0.840900 & 0.207500 & 0.347900 & 0.342500 & 0.353500 & 1803 & 3462 & 3297 & 139073 & 0.860200 \\
+Tabular Entity-Embedding NN & 49 Cats + V15 & Weighted BCE & 0.885600 & 0.476000 & 0.476900 & 0.517200 & 0.442400 & 2256 & 2106 & 2844 & 140429 & 0.903800 \\
+Tabular Entity-Embedding NN & 49 Cats + V15 & Focal Loss (a=0.25, g=2.0) & 0.883200 & 0.474500 & 0.477100 & 0.510300 & 0.448000 & 2285 & 2193 & 2815 & 140342 & 0.306400 \\
+Tabular Entity-Embedding NN & 49 Cats + Orthogonal VPCA & Focal Loss (a=0.25, g=2.0) & 0.887500 & 0.488700 & 0.490900 & 0.517500 & 0.466900 & 2381 & 2220 & 2719 & 140315 & 0.308800 \\
+Tabular Entity-Embedding NN & 64 Cats + Enriched (317 Num) & Focal Loss (a=0.25, g=2.0) & 0.892700 & 0.482200 & 0.489300 & 0.546700 & 0.442700 & 2258 & 1872 & 2842 & 140663 & 0.359200 \\
+Regularized DCN-ResNet (EmbDrop) & 64 Cats + Enriched (317 Num) & Focal Loss (a=0.25, g=2.0) & 0.892700 & 0.540100 & 0.544800 & 0.612300 & 0.490800 & 2503 & 1585 & 2597 & 140950 & 0.312400 \\
+Regularized DCN-ResNet (EmbDrop) & 64 Cats + Enriched (317 Num) & Binary Cross-Entropy (Natural Prior) & 0.894400 & 0.514700 & 0.528400 & 0.600200 & 0.472000 & 2407 & 1603 & 2693 & 140932 & 0.216200 \\
+Deep Ensemble (EntityNN + DCN-ResNet) & 64 Cats + Enriched (317 Num) & Probability Blend (Focal + BCE) & 0.900800 & 0.534100 & 0.535300 & 0.630900 & 0.464900 & 2371 & 1387 & 2729 & 141148 & 0.299600 \\
+Anti-Mem DCN-ResNet (ColDrop) & 62 Cats + Enriched (317 Num) & BCE (ColDrop=0.25, EmbWD=0.02) & 0.904400 & 0.534400 & 0.533300 & 0.599900 & 0.480000 & 2448 & 1633 & 2652 & 140902 & 0.257600 \\
+Anti-Mem DCN-ResNet (ColDrop) & 62 Cats + Enriched (317 Num) & Focal (a=0.5, g=1.5, EmbWD=0.02) & 0.903300 & 0.533600 & 0.531300 & 0.600800 & 0.476300 & 2429 & 1614 & 2671 & 140921 & 0.385800 \\
+Deep Ensemble (4 DCN-ResNet Variants) & Enriched Feature Space (317 Num) & Multi-Objective Blend (BCE + Focal) & 0.906200 & 0.547300 & 0.545600 & 0.641500 & 0.474700 & 2421 & 1353 & 2679 & 141182 & 0.316700 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,11 @@
+Pillar,Num_Features,ROC_AUC_Drop,PR_AUC_Drop,Relative_PR_Impact_Pct
+OOF Risk & Entity Profiles,27,0.07179,0.20708,35.18
+C-Count Ratios & Velocity,30,0.04963,0.20019,34.01
+Clean V-PCA & Top-V,95,0.03007,0.09161,15.56
+Missingness Topology,37,0.01183,0.0241,4.09
+Hardware & OOV Parsers,60,0.00692,0.01848,3.14
+Causal Streaming Velocity,50,0.00643,0.01398,2.37
+"Card, Addr & Email Embeddings",28,0.00473,0.0137,2.33
+D-TimeDeltas & Drift,24,0.00735,0.01181,2.01
+"Amt FX, Clock & M-Flags",28,0.00787,0.00718,1.22
+Other,2,0.00043,0.00056,0.1
